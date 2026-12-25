@@ -9,10 +9,14 @@ const PEOPLE_CACHE = "tableready-people-668e874d9738";
 const FONTS_CACHE = "tableready-fonts";
 const KEEP = [SHELL_CACHE, PEOPLE_CACHE, FONTS_CACHE];
 
+// How to ask for the page: past the copy the browser itself holds on to for some minutes (GitHub Pages says ten).
+// Just after a deploy that copy is still the old version's, and the files it needs are gone.
+const ANEW = { cache: "no-cache" };
+
 // No skipping the wait: a new version takes over only once every tab of the old one has closed. Otherwise it would
 // clear the old files from under an open tab that still has parts of the old version to load.
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(["./", ...SHELL])));
+  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll([new Request("./", ANEW), ...SHELL])));
 });
 
 // A new version clears out the old one's files.
@@ -61,7 +65,7 @@ async function stored(request, name, cors = false) {
 async function fresh(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request.url, ANEW);
     if (response.ok) await cache.put("./", response.clone());
     return response;
   } catch {
