@@ -3,8 +3,8 @@
 // first time they are used, at the level of graphics this machine uses.
 // The build fills in the lists below (see the offline plugin in vite.config.ts). Development never registers it.
 
-const SHELL = ["assets/Stage3D-BZ3Jdvm9.js","assets/Walk-B3pgpASF.js","assets/index-CPW9VntU.css","assets/index-D4bS8EwN.js","assets/look-Di2qpfpn.js","assets/players-D_ZhwJRM.js","assets/rolldown-runtime-XKyaHtl9.js"];
-const SHELL_CACHE = "tableready-shell-addd57bfa440";
+const SHELL = ["assets/Medal-o4WZf9Kr.js","assets/Room-CVaxrZYs.js","assets/Stage3D-B14-Pwgc.js","assets/brass-BEPlgSZl.js","assets/cashier-noaB1ieB.jpg","assets/doors-6s4Htfjt.jpg","assets/index-BPEqlBfC.css","assets/index-Dahc1ttC.js","assets/person-Cm2bbtnv.js","assets/three.core-BxYGjiQ4.js","assets/three.module-BAc_N9xt.js"];
+const SHELL_CACHE = "tableready-shell-78cca43766dd";
 const PEOPLE_CACHE = "tableready-people-668e874d9738";
 const FONTS_CACHE = "tableready-fonts";
 const KEEP = [SHELL_CACHE, PEOPLE_CACHE, FONTS_CACHE];
